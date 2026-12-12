@@ -211,7 +211,7 @@ footer p{font-size:11.5px;color:var(--muted);line-height:1.8;margin:0}
       <p>請求月ベースで、毎月何にいくら支出したかをまとめました。<br>引き落とし済みと、これからの予定を色で分けています。</p>
       <button class="refresh-btn" type="button" id="refresh-btn">↻ 更新</button>
     </div>
-    <div class="badge-date">基準日 <span>2026年</span>12月10日<span>時点</span></div>
+    <div class="badge-date">基準日 <span>2026年</span>12月12日<span>時点</span></div>
   </header>
 
   <!-- This month summary -->
@@ -263,26 +263,26 @@ footer p{font-size:11.5px;color:var(--muted);line-height:1.8;margin:0}
 
   <!-- Legend -->
   <div class="legend" aria-label="凡例">
-    <div class="legend-item"><span class="swatch done"></span>引き落とし済み <span>— 12月10日以前</span></div>
-    <div class="legend-item"><span class="swatch planned"></span>予定 <span>— 通知済みの予定はありません</span></div>
+    <div class="legend-item"><span class="swatch done"></span>引き落とし済み <span>— 12月12日以前</span></div>
+    <div class="legend-item"><span class="swatch planned"></span>予定 <span>— 次回 12月15日 大阪ガス 24,516円</span></div>
   </div>
 
   <!-- Summary -->
   <section class="summary" aria-label="合計">
     <div class="card">
       <label>2026年3月〜12月 合計</label>
-      <strong>2,123,230<small> 円</small></strong>
-      <p>全45件の引き落とし</p>
+      <strong>2,147,746<small> 円</small></strong>
+      <p>全46件の引き落とし</p>
     </div>
     <div class="card done-card">
       <label>● 引き落とし済み</label>
       <strong style="color:var(--green-ink)">2,123,230<small> 円</small></strong>
-      <p>45件 ・ 3月〜12月10日分</p>
+      <p>45件 ・ 3月〜12月12日分</p>
     </div>
     <div class="card planned-card">
       <label>● 予定（これから）</label>
-      <strong style="color:var(--orange-ink)">0<small> 円</small></strong>
-      <p>0件 ・ 通知済みの予定なし</p>
+      <strong style="color:var(--orange-ink)">24,516<small> 円</small></strong>
+      <p>1件 ・ 次回 12月15日 大阪ガス</p>
     </div>
   </section>
 
@@ -297,9 +297,9 @@ footer p{font-size:11.5px;color:var(--muted);line-height:1.8;margin:0}
   <!-- Controls -->
   <div class="controls">
     <div class="seg" role="group" aria-label="表示フィルター">
-      <button type="button" data-filter="all" aria-pressed="true">すべて <span class="cnt">45件</span></button>
+      <button type="button" data-filter="all" aria-pressed="true">すべて <span class="cnt">46件</span></button>
       <button type="button" data-filter="done" aria-pressed="false">済み <span class="cnt">45件</span></button>
-      <button type="button" data-filter="planned" aria-pressed="false">予定 <span class="cnt">0件</span></button>
+      <button type="button" data-filter="planned" aria-pressed="false">予定 <span class="cnt">1件</span></button>
     </div>
     <div class="controls-row">
       <p id="filter-note">すべての月を表示しています</p>
@@ -311,7 +311,7 @@ footer p{font-size:11.5px;color:var(--muted);line-height:1.8;margin:0}
 
   <section class="note-box">
     <h3>見方について</h3>
-    <p>各月は請求月ベースでまとめています（PayPayカードは、その月に請求される金額です）。「引き落とし済み」は、基準日（2026年12月10日）までに引き落とし日を迎えたものを表示しています。12月10日の三井住友PiTaPa 17,680円も引き落とし済みとして扱い、通知済みの「予定」は現在ありません。「今月の費用まとめ」の予測分は月別合計やグラフには含めていません。金額は各お知らせメールの記載どおりです。各月のPayPayカードは「明細を見る」をタップすると利用明細が開きます。</p>
+    <p>各月は請求月ベースでまとめています（PayPayカードは、その月に請求される金額です）。「引き落とし済み」は、基準日（2026年12月12日）までに引き落とし日を迎えたものを表示しています。12月10日の三井住友PiTaPa 17,680円は引き落とし済み、次の引き落とし予定は12月15日の大阪ガス 24,516円です。「今月の費用まとめ」の予測分は月別合計やグラフには含めていません。金額は各お知らせメールの記載どおりです。各月のPayPayカードは「明細を見る」をタップすると利用明細が開きます。</p>
   </section>
 
   <footer>
@@ -554,8 +554,9 @@ var DATA = [
       {d:"9月19日", w:"土", name:"ETCカード売上", amt:1810}
     ]}
   ]},
-  {m:"2026-12", label:"2026年 12月", total:17680, done:17680, planned:0, items:[
-    {d:"12月10日", w:"木", name:"三井住友PiTaPa", amt:17680, s:"done"}
+  {m:"2026-12", label:"2026年 12月", total:42196, done:17680, planned:24516, items:[
+    {d:"12月10日", w:"木", name:"三井住友PiTaPa", amt:17680, s:"done"},
+    {d:"12月15日", w:"火", name:"大阪ガス", amt:24516, s:"planned"}
   ]}
 ];
 function yen(n){return n.toLocaleString('ja-JP')+"円";}
@@ -684,9 +685,9 @@ document.querySelectorAll('[data-filter]').forEach(function(btn){
       if(empty) empty.classList.toggle('show', visible===0);
       if(visible>0 && sec.classList.contains('closed')){ sec.classList.remove('closed'); sec.querySelector('.month-head').setAttribute('aria-expanded','true'); }
     });
-    if(f==='all') note.textContent = 'すべての月を表示しています（全45件）';
+    if(f==='all') note.textContent = 'すべての月を表示しています（全46件）';
     if(f==='done') note.textContent = '引き落とし済みのみ表示しています（45件）';
-    if(f==='planned') note.textContent = '予定のみ表示しています（0件 ・ 通知済みの予定はありません）';
+    if(f==='planned') note.textContent = '予定のみ表示しています（1件 ・ 次回 12月15日 大阪ガス）';
     updateToggleLabel();
   });
 });
