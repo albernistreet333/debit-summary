@@ -60,7 +60,7 @@ a{color:inherit}
 .hero-chip b{color:var(--orange-strong)}
 .hero-note{margin:12px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6;position:relative;z-index:1}
 .hero-amount.range{font-size:clamp(28px,7.5vw,44px);white-space:nowrap}
-.month-summary-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:12px;margin-top:16px;position:relative;z-index:1}
+.month-summary-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-top:16px;position:relative;z-index:1}
 @media(max-width:640px){.month-summary-grid{grid-template-columns:1fr}}
 .ms-box{background:var(--surface);border:1px solid var(--hero-line);border-radius:14px;padding:14px}
 .ms-box-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;padding-bottom:9px;border-bottom:1px solid var(--line)}
@@ -211,49 +211,49 @@ footer p{font-size:11.5px;color:var(--muted);line-height:1.8;margin:0}
       <p>請求月ベースで、毎月何にいくら支出したかをまとめました。<br>引き落とし済みと、これからの予定を色で分けています。</p>
       <button class="refresh-btn" type="button" id="refresh-btn">↻ 更新</button>
     </div>
-    <div class="badge-date">基準日 <span>2026年</span>12月15日<span>時点</span></div>
+    <div class="badge-date">基準日 <span>2026年</span>12月20日<span>時点</span></div>
   </header>
 
   <!-- This month summary -->
   <section class="hero" aria-label="今月の費用まとめ（請求月）">
     <div class="hero-label"><span class="dot-live"></span> 今月の費用まとめ（請求月）</div>
     <div class="hero-main">
-      <div class="hero-date">2026年12月分 <small>（12月10日時点）</small></div>
-      <div class="hero-amount range">108,137〜231,167<small> 円</small></div>
+      <div class="hero-date">2026年12月分 <small>（12月20日時点）</small></div>
+      <div class="hero-amount">146,569<small> 円</small></div>
     </div>
     <div class="hero-breakdown">
       <span class="hero-chip">合計見込み</span>
-      <span class="hero-chip">判明している分 <b>17,680円</b></span>
-      <span class="hero-chip">予測分 <b>90,457〜213,487円</b></span>
+      <span class="hero-chip">判明している分 <b>118,947円</b></span>
+      <span class="hero-chip">予測分 <b>27,622円</b></span>
     </div>
     <div class="month-summary-grid">
       <div class="ms-box">
-        <div class="ms-box-head"><strong>判明している分</strong><span>小計 17,680円</span></div>
+        <div class="ms-box-head"><strong>判明している分</strong><span>小計 118,947円</span></div>
         <ul class="ms-list">
           <li class="ms-item">
             <div class="ms-date">12/10<span>（木）</span></div>
             <div class="ms-name">三井住友PiTaPa</div>
             <div class="ms-amt">17,680円<small class="done-tag">✓ 引き落とし済み</small></div>
           </li>
+          <li class="ms-item">
+            <div class="ms-date">12/15<span>（火）</span></div>
+            <div class="ms-name">大阪ガス</div>
+            <div class="ms-amt">24,516円<small class="done-tag">✓ 引き落とし済み</small></div>
+          </li>
+          <li class="ms-item">
+            <div class="ms-date">12/28<span>（月）</span></div>
+            <div class="ms-name">PayPayカード</div>
+            <div class="ms-amt">76,751円<small class="forecast-tag">予定（仮確定）</small></div>
+          </li>
         </ul>
       </div>
       <div class="ms-box">
-        <div class="ms-box-head"><strong>まだ通知が来ていない予測分</strong><span>小計 90,457〜213,487円</span></div>
+        <div class="ms-box-head"><strong>まだ通知が来ていない予測分</strong><span>小計 27,622円</span></div>
         <ul class="ms-list">
           <li class="ms-item">
-            <div class="ms-date">15日頃</div>
-            <div class="ms-name">大阪ガス<small>直近実績</small></div>
-            <div class="ms-amt">約20,506円<small class="forecast-tag">予測・目安</small></div>
-          </li>
-          <li class="ms-item">
             <div class="ms-date">27日頃</div>
-            <div class="ms-name">ソニー生命 保険料<small>直近実績</small></div>
+            <div class="ms-name">ソニー生命 保険料<small>直近実績額を目安</small></div>
             <div class="ms-amt">約27,622円<small class="forecast-tag">予測・目安</small></div>
-          </li>
-          <li class="ms-item">
-            <div class="ms-date">27日</div>
-            <div class="ms-name">PayPayカード<small>直近3回の実績範囲</small></div>
-            <div class="ms-amt">42,329〜165,359円<small class="forecast-tag">予測・目安</small></div>
           </li>
         </ul>
       </div>
@@ -263,7 +263,7 @@ footer p{font-size:11.5px;color:var(--muted);line-height:1.8;margin:0}
 
   <!-- Legend -->
   <div class="legend" aria-label="凡例">
-    <div class="legend-item"><span class="swatch done"></span>引き落とし済み <span>— 12月15日以前</span></div>
+    <div class="legend-item"><span class="swatch done"></span>引き落とし済み <span>— 12月20日以前</span></div>
     <div class="legend-item"><span class="swatch planned"></span>予定 <span>— 次回 12月28日 PayPayカード 76,751円（仮確定）</span></div>
   </div>
 
@@ -277,7 +277,7 @@ footer p{font-size:11.5px;color:var(--muted);line-height:1.8;margin:0}
     <div class="card done-card">
       <label>● 引き落とし済み</label>
       <strong style="color:var(--green-ink)">2,147,746<small> 円</small></strong>
-      <p>46件 ・ 3月〜12月15日分</p>
+      <p>46件 ・ 3月〜12月20日時点</p>
     </div>
     <div class="card planned-card">
       <label>● 予定（これから）</label>
@@ -311,7 +311,7 @@ footer p{font-size:11.5px;color:var(--muted);line-height:1.8;margin:0}
 
   <section class="note-box">
     <h3>見方について</h3>
-    <p>各月は請求月ベースでまとめています（PayPayカードは、その月に請求される金額です）。「引き落とし済み」は、基準日（2026年12月15日）までに引き落とし日を迎えたものを表示しています。12月10日の三井住友PiTaPa 17,680円と12月15日の大阪ガス 24,516円は引き落とし済み、次の引き落とし予定は12月28日のPayPayカード 76,751円です（仮確定として予定に含めています）。「今月の費用まとめ」の予測分は月別合計やグラフには含めていません。金額は各お知らせメールの記載どおりです。明細のあるPayPayカードは「明細を見る」をタップすると利用明細が開きます。</p>
+    <p>各月は請求月ベースでまとめています（PayPayカードは、その月に請求される金額です）。「引き落とし済み」は、基準日（2026年12月20日）までに引き落とし日を迎えたものを表示しています。12月10日の三井住友PiTaPa 17,680円と12月15日の大阪ガス 24,516円は引き落とし済み、次の引き落とし予定は12月28日のPayPayカード 76,751円です（仮確定として予定に含めています）。「今月の費用まとめ」の予測分は月別合計やグラフには含めていません。金額は各お知らせメールの記載どおりです。明細のあるPayPayカードは「明細を見る」をタップすると利用明細が開きます。</p>
   </section>
 
   <footer>
