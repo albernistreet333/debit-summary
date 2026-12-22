@@ -211,7 +211,7 @@ footer p{font-size:11.5px;color:var(--muted);line-height:1.8;margin:0}
       <p>請求月ベースで、毎月何にいくら支出したかをまとめました。<br>引き落とし済みと、これからの予定を色で分けています。</p>
       <button class="refresh-btn" type="button" id="refresh-btn">↻ 更新</button>
     </div>
-    <div class="badge-date">基準日 <span>2026年</span>12月20日<span>時点</span></div>
+    <div class="badge-date">基準日 <span>2026年</span>12月23日<span>時点</span></div>
   </header>
 
   <!-- This month summary -->
@@ -263,26 +263,26 @@ footer p{font-size:11.5px;color:var(--muted);line-height:1.8;margin:0}
 
   <!-- Legend -->
   <div class="legend" aria-label="凡例">
-    <div class="legend-item"><span class="swatch done"></span>引き落とし済み <span>— 12月20日以前</span></div>
-    <div class="legend-item"><span class="swatch planned"></span>予定 <span>— 次回 12月28日 PayPayカード 76,751円（仮確定）</span></div>
+    <div class="legend-item"><span class="swatch done"></span>引き落とし済み <span>— 12月23日以前</span></div>
+    <div class="legend-item"><span class="swatch planned"></span>予定 <span>— 次回 12月28日 PayPayカード 76,751円（仮確定）・NISA積立（SBI証券）30,000円</span></div>
   </div>
 
   <!-- Summary -->
   <section class="summary" aria-label="合計">
     <div class="card">
       <label>2026年3月〜12月 合計</label>
-      <strong>2,224,497<small> 円</small></strong>
-      <p>全47件の引き落とし</p>
+      <strong>2,254,497<small> 円</small></strong>
+      <p>全48件の引き落とし</p>
     </div>
     <div class="card done-card">
       <label>● 引き落とし済み</label>
       <strong style="color:var(--green-ink)">2,147,746<small> 円</small></strong>
-      <p>46件 ・ 3月〜12月20日時点</p>
+      <p>46件 ・ 3月〜12月23日時点</p>
     </div>
     <div class="card planned-card">
       <label>● 予定（これから）</label>
-      <strong style="color:var(--orange-ink)">76,751<small> 円</small></strong>
-      <p>1件 ・ 次回 12月28日 PayPayカード 76,751円（仮確定）</p>
+      <strong style="color:var(--orange-ink)">106,751<small> 円</small></strong>
+      <p>2件 ・ 次回 12月28日 PayPayカード 76,751円（仮確定）・NISA積立（SBI証券）30,000円</p>
     </div>
   </section>
 
@@ -297,9 +297,9 @@ footer p{font-size:11.5px;color:var(--muted);line-height:1.8;margin:0}
   <!-- Controls -->
   <div class="controls">
     <div class="seg" role="group" aria-label="表示フィルター">
-      <button type="button" data-filter="all" aria-pressed="true">すべて <span class="cnt">47件</span></button>
+      <button type="button" data-filter="all" aria-pressed="true">すべて <span class="cnt">48件</span></button>
       <button type="button" data-filter="done" aria-pressed="false">済み <span class="cnt">46件</span></button>
-      <button type="button" data-filter="planned" aria-pressed="false">予定 <span class="cnt">1件</span></button>
+      <button type="button" data-filter="planned" aria-pressed="false">予定 <span class="cnt">2件</span></button>
     </div>
     <div class="controls-row">
       <p id="filter-note">すべての月を表示しています</p>
@@ -311,11 +311,11 @@ footer p{font-size:11.5px;color:var(--muted);line-height:1.8;margin:0}
 
   <section class="note-box">
     <h3>見方について</h3>
-    <p>各月は請求月ベースでまとめています（PayPayカードは、その月に請求される金額です）。「引き落とし済み」は、基準日（2026年12月20日）までに引き落とし日を迎えたものを表示しています。12月10日の三井住友PiTaPa 17,680円と12月15日の大阪ガス 24,516円は引き落とし済み、次の引き落とし予定は12月28日のPayPayカード 76,751円です（仮確定として予定に含めています）。「今月の費用まとめ」の予測分は月別合計やグラフには含めていません。金額は各お知らせメールの記載どおりです。明細のあるPayPayカードは「明細を見る」をタップすると利用明細が開きます。</p>
+    <p>各月は請求月ベースでまとめています（PayPayカードは、その月に請求される金額です）。「引き落とし済み」は、基準日（2026年12月23日）までに引き落とし日を迎えたものを表示しています。12月10日の三井住友PiTaPa 17,680円と12月15日の大阪ガス 24,516円は引き落とし済み、次の引き落とし予定は12月28日の2件、PayPayカード 76,751円（仮確定として予定に含めています）とNISA積立（SBI証券）30,000円です。NISA積立は引き落としとして月別合計に含めていますが、「今月の費用まとめ（請求月）」には含めていません。「今月の費用まとめ」の予測分は月別合計やグラフには含めていません。金額は各お知らせメールの記載どおりです。明細のあるPayPayカードは「明細を見る」をタップすると利用明細が開きます。</p>
   </section>
 
   <footer>
-    <p>データの出所：三井住友銀行の事前お知らせメール（2026年3月〜12月分）と、PayPayカードの請求メールをもとに作成。『引き落とし済み』は予定日を過ぎたものを表示しています。PayPayカードの仮確定分は、後日、三井住友銀行の事前お知らせで同じ引き落としが通知された時点でそちらに差し替えるため、二重に計上されることはありません。</p>
+    <p>データの出所：三井住友銀行の事前お知らせメール（2026年3月〜12月分）と、PayPayカードの請求メールをもとに作成。NISA積立（SBI証券）は、積立の銀行引落（毎月27日、12月は28日）として追加しています。『引き落とし済み』は予定日を過ぎたものを表示しています。PayPayカードの仮確定分は、後日、三井住友銀行の事前お知らせで同じ引き落としが通知された時点でそちらに差し替えるため、二重に計上されることはありません。</p>
   </footer>
 </div>
 
@@ -554,10 +554,11 @@ var DATA = [
       {d:"9月19日", w:"土", name:"ETCカード売上", amt:1810}
     ]}
   ]},
-  {m:"2026-12", label:"2026年 12月", total:118947, done:42196, planned:76751, items:[
+  {m:"2026-12", label:"2026年 12月", total:148947, done:42196, planned:106751, items:[
     {d:"12月10日", w:"木", name:"三井住友PiTaPa", amt:17680, s:"done"},
     {d:"12月15日", w:"火", name:"大阪ガス", amt:24516, s:"done"},
-    {d:"12月28日", w:"月", name:"PayPayカード", amt:76751, s:"planned", prov:true, note:"仮確定（PayPayカード請求メールより）"}
+    {d:"12月28日", w:"月", name:"PayPayカード", amt:76751, s:"planned", prov:true, note:"仮確定（PayPayカード請求メールより）"},
+    {d:"12月28日", w:"月", name:"NISA積立（SBI証券）", amt:30000, s:"planned", note:"銀行引落（毎月27日、12月は28日）"}
   ]}
 ];
 function yen(n){return n.toLocaleString('ja-JP')+"円";}
@@ -686,9 +687,9 @@ document.querySelectorAll('[data-filter]').forEach(function(btn){
       if(empty) empty.classList.toggle('show', visible===0);
       if(visible>0 && sec.classList.contains('closed')){ sec.classList.remove('closed'); sec.querySelector('.month-head').setAttribute('aria-expanded','true'); }
     });
-    if(f==='all') note.textContent = 'すべての月を表示しています（全47件）';
+    if(f==='all') note.textContent = 'すべての月を表示しています（全48件）';
     if(f==='done') note.textContent = '引き落とし済みのみ表示しています（46件）';
-    if(f==='planned') note.textContent = '予定のみ表示しています（1件 ・ 次回 12月28日 PayPayカード）';
+    if(f==='planned') note.textContent = '予定のみ表示しています（2件 ・ 次回 12月28日 PayPayカード・NISA積立（SBI証券））';
     updateToggleLabel();
   });
 });
