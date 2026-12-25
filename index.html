@@ -78,6 +78,13 @@ a{color:inherit}
 .ms-amt .done-tag{color:var(--green-ink)}
 .ms-amt .forecast-tag{color:var(--orange-strong)}
 @media(max-width:420px){.ms-item{grid-template-columns:56px 1fr auto}.ms-amt{font-size:13px}}
+.ms-item.has-details{display:block;padding:0}
+.ms-toggle{width:100%;display:grid;grid-template-columns:64px 1fr auto;gap:8px;align-items:center;padding:10px 0;background:transparent;border:0;font-family:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+@media(max-width:420px){.ms-toggle{grid-template-columns:56px 1fr auto}}
+.ms-item.has-details .detail-panel{margin:0}
+.ms-item.has-details.open .detail-hint .chev-sm{transform:rotate(180deg)}
+.ms-item.has-details.open .detail-hint-open-label{display:none}
+.ms-item.has-details.open .detail-hint-close{display:inline}
 
 /* legend + summary */
 .legend{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:18px 2px 14px;font-size:13px}
@@ -240,10 +247,13 @@ footer p{font-size:11.5px;color:var(--muted);line-height:1.8;margin:0}
             <div class="ms-name">大阪ガス</div>
             <div class="ms-amt">24,516円<small class="done-tag">✓ 引き落とし済み</small></div>
           </li>
-          <li class="ms-item">
-            <div class="ms-date">12/28<span>（月）</span></div>
-            <div class="ms-name">PayPayカード</div>
-            <div class="ms-amt">76,751円<small class="forecast-tag">予定（確定）</small></div>
+          <li class="ms-item has-details" id="ms-paypay">
+            <button class="ms-toggle" type="button" aria-expanded="false">
+              <span class="ms-date">12/28<span>（月）</span></span>
+              <span class="ms-name">PayPayカード<span class="detail-hint"><span class="detail-hint-open-label">明細を見る</span><span class="detail-hint-close">明細を閉じる</span><span class="chev-sm">⌄</span></span></span>
+              <span class="ms-amt">76,751円<small class="forecast-tag">予定（確定）</small></span>
+            </button>
+            <div class="detail-panel" hidden></div>
           </li>
           <li class="ms-item">
             <div class="ms-date">12/28<span>（月）</span></div>
@@ -727,6 +737,28 @@ document.querySelectorAll('[data-filter]').forEach(function(btn){
     updateToggleLabel();
   });
 });
+
+// summary PayPay details: render from the latest month's PayPay item in DATA
+(function(){
+  var li = document.getElementById('ms-paypay');
+  if(!li) return;
+  var item = null;
+  DATA.forEach(function(mo){ mo.items.forEach(function(it){ if(it.name==='PayPayカード' && it.details) item = it; }); });
+  if(!item){ li.classList.remove('has-details'); return; }
+  var panel = li.querySelector('.detail-panel');
+  var html = '<div class="detail-head"><strong>利用明細</strong><span>'+item.details.length+'件</span></div><ul class="detail-list">';
+  item.details.forEach(function(d){
+    html += '<li class="detail-item"><span class="d-date">'+d.d+'<span>（'+d.w+'）</span></span><span class="d-name">'+d.name+'</span><span class="d-amt">'+yen(d.amt)+'</span></li>';
+  });
+  html += '</ul><div class="detail-total"><span>明細合計</span><strong>'+yen(item.amt)+'</strong></div>';
+  panel.innerHTML = html;
+  var btn = li.querySelector('.ms-toggle');
+  btn.addEventListener('click', function(){
+    var open = li.classList.toggle('open');
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
 
 // refresh button: drop caches and reload the latest version
 document.getElementById('refresh-btn').addEventListener('click', function(){
