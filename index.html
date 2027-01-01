@@ -220,113 +220,88 @@ footer p{font-size:11.5px;color:var(--muted);line-height:1.8;margin:0}
       <p>請求月ベースで、毎月何にいくら支出したかをまとめました。<br>引き落とし済みと、これからの予定を色で分けています。</p>
       <button class="refresh-btn" type="button" id="refresh-btn">↻ 更新</button>
     </div>
-    <div class="badge-date">基準日 <span>2026年</span>12月31日<span>時点</span></div>
+    <div class="badge-date">基準日 <span>2027年</span>1月1日<span>時点</span></div>
   </header>
 
   <!-- This month summary -->
   <section class="hero" aria-label="今月の費用まとめ（請求月）">
     <div class="hero-label"><span class="dot-live"></span> 今月の費用まとめ（請求月）</div>
     <div class="hero-main">
-      <div class="hero-date">2026年12月分 <small>（12月31日・月末まとめ）</small></div>
-      <div class="hero-amount">184,049<small> 円</small></div>
+      <div class="hero-date">2027年1月分 <small>（1月1日時点）</small></div>
+      <div class="hero-amount range">159,904〜282,934<small> 円</small></div>
     </div>
     <div class="hero-breakdown">
       <span class="hero-chip">合計見込み</span>
-      <span class="hero-chip">判明している分 <b>184,049円</b></span>
-      <span class="hero-chip">予測分 <b>0円</b></span>
+      <span class="hero-chip">判明している分 <b>30,000円</b></span>
+      <span class="hero-chip">予測分 <b>129,904〜252,934円</b></span>
     </div>
     <div class="month-summary-grid">
       <div class="ms-box">
-        <div class="ms-box-head"><strong>判明している分</strong><span>小計 184,049円</span></div>
+        <div class="ms-box-head"><strong>判明している分</strong><span>小計 30,000円</span></div>
         <ul class="ms-list">
           <li class="ms-item">
-            <div class="ms-date">12/10<span>（木）</span></div>
-            <div class="ms-name">三井住友PiTaPa</div>
-            <div class="ms-amt">17,680円<small class="done-tag">✓ 引き落とし済み</small></div>
-          </li>
-          <li class="ms-item">
-            <div class="ms-date">12/15<span>（火）</span></div>
-            <div class="ms-name">大阪ガス</div>
-            <div class="ms-amt">24,516円<small class="done-tag">✓ 引き落とし済み</small></div>
-          </li>
-          <li class="ms-item has-details">
-            <button type="button" class="ms-toggle" aria-expanded="false" aria-controls="ms-detail-paypay-2026-12">
-              <span class="ms-date">12/28<span>（月）</span></span>
-              <span class="ms-name">PayPayカード<small>確定</small><span class="detail-hint"><span class="detail-hint-open-label">明細を見る</span><span class="detail-hint-close">明細を閉じる</span><span class="chev-sm">⌄</span></span></span>
-              <span class="ms-amt">76,751円<small class="done-tag">✓ 引き落とし済み</small></span>
-            </button>
-            <div class="detail-panel" id="ms-detail-paypay-2026-12" hidden>
-              <div class="detail-head"><strong>利用明細</strong><span>18件</span></div>
-              <ul class="detail-list">
-                    <li class="detail-item"><div class="d-date">11月30日<span>（月）</span></div><div class="d-name">富士山GXHD</div><div class="d-amt">3,300円</div></li>
-                    <li class="detail-item"><div class="d-date">11月29日<span>（日）</span></div><div class="d-name">メルカリ</div><div class="d-amt">3,000円</div></li>
-                    <li class="detail-item"><div class="d-date">11月28日<span>（土）</span></div><div class="d-name">GOOGLE GOOGLEONE 14M</div><div class="d-amt">290円</div></li>
-                    <li class="detail-item"><div class="d-date">11月23日<span>（月）</span></div><div class="d-name">ハニーデュウ</div><div class="d-amt">7,250円</div></li>
-                    <li class="detail-item"><div class="d-date">11月23日<span>（月）</span></div><div class="d-name">チャージ</div><div class="d-amt">10,000円</div></li>
-                    <li class="detail-item"><div class="d-date">11月19日<span>（木）</span></div><div class="d-name">チャージ</div><div class="d-amt">10,000円</div></li>
-                    <li class="detail-item"><div class="d-date">11月14日<span>（土）</span></div><div class="d-name">チャージ</div><div class="d-amt">10,000円</div></li>
-                    <li class="detail-item"><div class="d-date">11月6日<span>（金）</span></div><div class="d-name">NURO光 ご利用料金</div><div class="d-amt">6,273円</div></li>
-                    <li class="detail-item"><div class="d-date">11月3日<span>（火）</span></div><div class="d-name">ETCカード売上</div><div class="d-amt">480円</div></li>
-                    <li class="detail-item"><div class="d-date">11月3日<span>（火）</span></div><div class="d-name">ETCカード売上</div><div class="d-amt">480円</div></li>
-                    <li class="detail-item"><div class="d-date">11月3日<span>（火）</span></div><div class="d-name">ETCカード売上</div><div class="d-amt">1,020円</div></li>
-                    <li class="detail-item"><div class="d-date">11月3日<span>（火）</span></div><div class="d-name">ETCカード売上</div><div class="d-amt">1,020円</div></li>
-                    <li class="detail-item"><div class="d-date">11月3日<span>（火）</span></div><div class="d-name">セブンーイレブン</div><div class="d-amt">330円</div></li>
-                    <li class="detail-item"><div class="d-date">11月2日<span>（月）</span></div><div class="d-name">加古川県農北SS</div><div class="d-amt">3,143円</div></li>
-                    <li class="detail-item"><div class="d-date">11月2日<span>（月）</span></div><div class="d-name">加古川県農北SS</div><div class="d-amt">4,778円</div></li>
-                    <li class="detail-item"><div class="d-date">11月2日<span>（月）</span></div><div class="d-name">ファミリーマート</div><div class="d-amt">748円</div></li>
-                    <li class="detail-item"><div class="d-date">11月2日<span>（月）</span></div><div class="d-name">タイムズパーキング</div><div class="d-amt">1,200円</div></li>
-                    <li class="detail-item"><div class="d-date">10月31日<span>（土）</span></div><div class="d-name">ソフトバンクМ</div><div class="d-amt">13,439円</div></li>
-              </ul>
-              <div class="detail-total"><span>明細の合計</span><strong>76,751円</strong></div>
-            </div>
-          </li>
-          <li class="ms-item">
-            <div class="ms-date">12/28<span>（月）</span></div>
-            <div class="ms-name">NISA積立（SBI証券）</div>
-            <div class="ms-amt">30,000円<small class="done-tag">✓ 引き落とし済み</small></div>
-          </li>
-          <li class="ms-item">
-            <div class="ms-date">12/28<span>（月）</span></div>
-            <div class="ms-name">三井住友カード</div>
-            <div class="ms-amt">7,480円<small class="done-tag">✓ 引き落とし済み</small></div>
-          </li>
-          <li class="ms-item">
-            <div class="ms-date">12/28<span>（月）</span></div>
-            <div class="ms-name">ソニー生命 保険料</div>
-            <div class="ms-amt">27,622円<small class="done-tag">✓ 引き落とし済み</small></div>
+            <div class="ms-date">1/27<span>（水）</span></div>
+            <div class="ms-name">NISA積立（SBI証券）<small>毎月27日引落（土日祝は翌営業日）</small></div>
+            <div class="ms-amt">30,000円<small class="forecast-tag">予定</small></div>
           </li>
         </ul>
       </div>
       <div class="ms-box">
-        <div class="ms-box-head"><strong>まだ通知が来ていない予測分</strong><span>小計 0円</span></div>
-        <p class="ms-empty">予測分はありません。12月の定例項目はすべて判明済みです。</p>
+        <div class="ms-box-head"><strong>まだ通知が来ていない予測分</strong><span>小計 129,904〜252,934円</span></div>
+        <ul class="ms-list">
+          <li class="ms-item">
+            <div class="ms-date">1/12<span>頃</span></div>
+            <div class="ms-name">三井住友PiTaPa<small>直近3回平均</small></div>
+            <div class="ms-amt">約19,303円<small class="forecast-tag">予測・目安</small></div>
+          </li>
+          <li class="ms-item">
+            <div class="ms-date">1/15<span>頃</span></div>
+            <div class="ms-name">大阪ガス<small>直近実績</small></div>
+            <div class="ms-amt">約24,516円<small class="forecast-tag">予測・目安</small></div>
+          </li>
+          <li class="ms-item">
+            <div class="ms-date">1/15<span>頃</span></div>
+            <div class="ms-name">水道料<small>奇数月・直近実績</small></div>
+            <div class="ms-amt">約16,134円<small class="forecast-tag">予測・目安</small></div>
+          </li>
+          <li class="ms-item">
+            <div class="ms-date">1/27<span>頃</span></div>
+            <div class="ms-name">ソニー生命 保険料<small>直近実績</small></div>
+            <div class="ms-amt">約27,622円<small class="forecast-tag">予測・目安</small></div>
+          </li>
+          <li class="ms-item">
+            <div class="ms-date">1/27<span>頃</span></div>
+            <div class="ms-name">PayPayカード<small>直近3回の実績範囲</small></div>
+            <div class="ms-amt">42,329〜165,359円<small class="forecast-tag">予測・目安</small></div>
+          </li>
+        </ul>
       </div>
     </div>
-    <p class="hero-note">水道料は奇数月のみ、損害保険ジャパンは4月のみのため、いずれも12月は対象外です。12月28日の4件（PayPayカード 76,751円・NISA積立（SBI証券）30,000円・三井住友カード 7,480円・ソニー生命 保険料 27,622円）は引き落とし済みです。次の引き落とし予定は、現時点で判明しているものがありません。</p>
+    <p class="hero-note">次の引き落とし予定は、1月27日（水）のNISA積立（SBI証券）30,000円です。予測分はまだ通知が来ていないものの目安で、実際の請求額とは異なります。三井住友カードは不定期・少額のため予測に含めていません。損害保険ジャパンは4月のみのため、1月は対象外です。予測分は月別合計やグラフには含めていません（1月分の予測分は129,904〜252,934円）。</p>
   </section>
 
   <!-- Legend -->
   <div class="legend" aria-label="凡例">
-    <div class="legend-item"><span class="swatch done"></span>引き落とし済み <span>— 12月31日以前</span></div>
-    <div class="legend-item"><span class="swatch planned"></span>予定 <span>— 現時点で判明している予定はありません</span></div>
+    <div class="legend-item"><span class="swatch done"></span>引き落とし済み <span>— 2027年1月1日以前</span></div>
+    <div class="legend-item"><span class="swatch planned"></span>予定 <span>— 1月27日 NISA積立（SBI証券）30,000円</span></div>
   </div>
 
   <!-- Summary -->
   <section class="summary" aria-label="合計">
     <div class="card">
-      <label>2026年3月〜12月 合計</label>
-      <strong>2,289,599<small> 円</small></strong>
-      <p>全50件の引き落とし</p>
+      <label>2026年3月〜2027年1月 合計</label>
+      <strong>2,319,599<small> 円</small></strong>
+      <p>全51件の引き落とし</p>
     </div>
     <div class="card done-card">
       <label>● 引き落とし済み</label>
       <strong style="color:var(--green-ink)">2,289,599<small> 円</small></strong>
-      <p>50件 ・ 3月〜12月31日時点</p>
+      <p>50件 ・ 2027年1月1日以前</p>
     </div>
     <div class="card planned-card">
       <label>● 予定（これから）</label>
-      <strong style="color:var(--orange-ink)">0<small> 円</small></strong>
-      <p>0件 ・ 現時点で判明している予定はありません</p>
+      <strong style="color:var(--orange-ink)">30,000<small> 円</small></strong>
+      <p>1件 ・ 1月27日 NISA積立（SBI証券）</p>
     </div>
   </section>
 
@@ -335,15 +310,15 @@ footer p{font-size:11.5px;color:var(--muted);line-height:1.8;margin:0}
     <h2>月別合計の推移</h2>
     <p>新しい月から順に並べています。月をタップすると、その月の明細へ移動します。棒の長さがその月の合計です。緑が引き落とし済み、オレンジが予定です。</p>
     <div id="chart"></div>
-    <p class="chart-note">8月は PayPayカード 552,878円が大きく、月合計 610,650円と突出しています。次に大きいのは4月（損害保険ジャパン 250,008円を含む 423,607円）です。</p>
+    <p class="chart-note">8月は PayPayカード 552,878円が大きく、月合計 610,650円と突出しています。次に大きいのは4月（損害保険ジャパン 250,008円を含む 423,607円）です。2027年1月は判明している予定分30,000円のみで、予測分は含めていません。</p>
   </section>
 
   <!-- Controls -->
   <div class="controls">
     <div class="seg" role="group" aria-label="表示フィルター">
-      <button type="button" data-filter="all" aria-pressed="true">すべて <span class="cnt">50件</span></button>
+      <button type="button" data-filter="all" aria-pressed="true">すべて <span class="cnt">51件</span></button>
       <button type="button" data-filter="done" aria-pressed="false">済み <span class="cnt">50件</span></button>
-      <button type="button" data-filter="planned" aria-pressed="false">予定 <span class="cnt">0件</span></button>
+      <button type="button" data-filter="planned" aria-pressed="false">予定 <span class="cnt">1件</span></button>
     </div>
     <div class="controls-row">
       <p id="filter-note">すべての月を表示しています</p>
@@ -355,11 +330,11 @@ footer p{font-size:11.5px;color:var(--muted);line-height:1.8;margin:0}
 
   <section class="note-box">
     <h3>見方について</h3>
-<p>各月は請求月ベースでまとめています（PayPayカードは、その月に請求される金額です）。「引き落とし済み」は、基準日（2026年12月31日）までに引き落とし日を迎えたものを表示しています。12月10日の三井住友PiTaPa 17,680円、12月15日の大阪ガス 24,516円に加え、12月28日の4件、PayPayカード 76,751円（確定）、NISA積立（SBI証券）30,000円、三井住友カード 7,480円、ソニー生命 保険料 27,622円も引き落とし済みです。次の引き落とし予定は、現時点で判明しているものがありません。NISA積立は引き落としとして、月別合計と「今月の費用まとめ（請求月）」の両方に含めています。「今月の費用まとめ」の予測分は月別合計やグラフには含めていません（12月分の予測分は0円です）。金額は各お知らせメールの記載どおりです。明細のあるPayPayカードは、明細側でも「今月の費用まとめ」でも「明細を見る」をタップすると利用明細が開きます。</p>
+<p>各月は請求月ベースでまとめています（PayPayカードは、その月に請求される金額です）。「引き落とし済み」は、基準日（2027年1月1日）までに引き落とし日を迎えたものを表示しています。次の引き落とし予定は、1月27日（水）のNISA積立（SBI証券）30,000円です。NISA積立は毎月27日引落（土日祝は翌営業日、2027年1月は27日）として、月別合計と「今月の費用まとめ（請求月）」の判明分の両方に含めています。「今月の費用まとめ」の予測分は月別合計やグラフには含めていません（1月分の予測分は129,904〜252,934円です）。金額は各お知らせメールの記載どおりです。明細のあるPayPayカードは、確定・仮確定（予定）を問わず、明細側でも「今月の費用まとめ」でも「明細を見る」をタップすると利用明細が開きます。仮確定の項目がある場合は「予定（仮確定）」と表示します（現在、仮確定の項目はありません）。</p>
   </section>
 
   <footer>
-    <p>データの出所：三井住友銀行の事前お知らせメール（2026年3月〜12月分）と、PayPayカードの請求メールをもとに作成。NISA積立（SBI証券）は、積立の銀行引落（毎月27日、12月は28日）として追加しています。『引き落とし済み』は予定日を過ぎたものを表示しています。PayPayカードの仮確定分は、後日、三井住友銀行の事前お知らせで同じ引き落としが通知された時点でそちらに差し替えるため、二重に計上されることはありません。</p>
+    <p>データの出所：三井住友銀行の事前お知らせメール（2026年3月〜2027年1月分）と、PayPayカードの請求メールをもとに作成。NISA積立（SBI証券）は、積立の銀行引落（毎月27日引落、土日祝は翌営業日。2026年12月は28日、2027年1月は27日）として追加しています。『引き落とし済み』は予定日を過ぎたものを表示しています。PayPayカードの仮確定分は、後日、三井住友銀行の事前お知らせで同じ引き落としが通知された時点でそちらに差し替えるため、二重に計上されることはありません。</p>
   </footer>
 </div>
 
@@ -624,6 +599,9 @@ var DATA = [
     {d:"12月28日", w:"月", name:"NISA積立（SBI証券）", amt:30000, s:"done", note:"銀行引落（毎月27日、12月は28日）"},
     {d:"12月28日", w:"月", name:"三井住友カード", amt:7480, s:"done"},
     {d:"12月28日", w:"月", name:"ソニー生命 保険料", amt:27622, s:"done"}
+  ]},
+  {m:"2027-01", label:"2027年 1月", total:30000, done:0, planned:30000, items:[
+    {d:"1月27日", w:"水", name:"NISA積立（SBI証券）", amt:30000, s:"planned", note:"銀行引落（毎月27日、2027年1月は27日）"}
   ]}
 ];
 function yen(n){return n.toLocaleString('ja-JP')+"円";}
@@ -656,7 +634,7 @@ DATA.slice().reverse().forEach(function(mo){
   row.title = mo.label+'の明細へ移動';
   var donePct = (mo.done/mo.total*100);
   var totalPct = (mo.total/maxTotal*100);
-  var shortLabel = mo.label.replace('2026年 ','');
+  var shortLabel = mo.label.replace('2026年 ','').replace('2027年 ',"'27年");
   row.innerHTML = '<span class="m">'+shortLabel+'</span>'+
     '<div class="bar-track" style="width:'+totalPct+'%"><div class="bar-done" style="width:'+donePct+'%"></div>'+(mo.planned?'<div class="bar-planned" style="width:'+(100-donePct)+'%"></div>':'')+'</div>'+
     '<span class="v">'+yen(mo.total)+'</span>';
@@ -671,7 +649,7 @@ var monthsEl = document.getElementById('months');
 DATA.slice().reverse().forEach(function(mo){
   var sec = document.createElement('section');
   sec.className = 'month'; sec.dataset.month = mo.m;
-  var sub = '<span class="sub-chip done"><i></i>済み '+yen(mo.done)+' ・ '+mo.items.filter(function(i){return i.s==='done'}).length+'件</span>';
+  var sub = mo.done>0 ? '<span class="sub-chip done"><i></i>済み '+yen(mo.done)+' ・ '+mo.items.filter(function(i){return i.s==='done'}).length+'件</span>' : '';
   if(mo.planned>0) sub += '<span class="sub-chip planned"><i></i>予定 '+yen(mo.planned)+' ・ '+mo.items.filter(function(i){return i.s==='planned'}).length+'件</span>';
   var rowsHtml = mo.items.map(function(it, idx){
     var badge = it.s==='done' ? '<span class="status done">✓ 引き落とし済み</span>' : '<span class="status planned">'+(it.prov ? '予定（仮確定）' : '予定')+'</span>';
@@ -766,9 +744,9 @@ document.querySelectorAll('[data-filter]').forEach(function(btn){
       if(empty) empty.classList.toggle('show', visible===0);
       if(visible>0 && sec.classList.contains('closed')){ sec.classList.remove('closed'); sec.querySelector('.month-head').setAttribute('aria-expanded','true'); }
     });
-    if(f==='all') note.textContent = 'すべての月を表示しています（全50件）';
+    if(f==='all') note.textContent = 'すべての月を表示しています（全51件）';
     if(f==='done') note.textContent = '引き落とし済みのみ表示しています（50件）';
-    if(f==='planned') note.textContent = '予定のみ表示しています（0件 ・ 現時点で判明している予定はありません）';
+    if(f==='planned') note.textContent = '予定のみ表示しています（1件 ・ 1月27日 NISA積立（SBI証券））';
     updateToggleLabel();
   });
 });
